@@ -1,0 +1,7 @@
+node_modules/
+tests/edge-cdp-profile/
+tests/e2e-result.html
+tests/raw-*.png
+tests/shot-*.png
+.DS_Store
+Thumbs.db
