@@ -158,8 +158,9 @@ robots.txt
 - 浏览器端到端测试（Edge，真实页面交互）：20 组流程通过，覆盖错误密码、正确密码、快捷添加、自定义打卡项、重名校验、编辑 / 删除打卡项、记录心情和想法、刷新后要求密码且数据保留、记录筛选、编辑记录、撤销取消打卡、主题切换、立即锁定、Markdown 文件导出内容与文件名、清空数据。
 - 移动视口验证：以 390 × 844 视口检查，无横向溢出。
 - 离线验证：Service Worker 激活并缓存应用外壳；断网重载后锁屏可正常显示。
+- GitHub Pages 在线验证：Actions 工作流部署成功；在线页面在 390 × 844 视口无横向溢出，Service Worker 作用域为 `/rigong-checkin/`，缓存了全部应用外壳文件，断网重载后仍能显示锁屏并正常解锁。
 
-尚未在实体 iPhone / iOS Safari 真机上逐项手测。建议部署到 HTTPS 后，在 iPhone 上走一遍「添加到主屏幕 → 打卡 → 导出到文件 → 离线打开」流程。
+应用已部署到 https://augustshayne.github.io/rigong-checkin/。尚未在实体 iPhone / iOS Safari 真机上逐项手测，建议在真机上走一遍「添加到主屏幕 → 打卡 → 导出到文件 → 离线打开」流程。
 
 开发测试入口（会清空当前站点的 `localStorage`，请勿在存放真实数据的浏览器环境里运行）：
 
@@ -179,6 +180,7 @@ robots.txt
 ├─ sw.js                       离线缓存 Service Worker
 ├─ robots.txt                  禁止搜索引擎抓取（配合页面 noindex）
 ├─ server.mjs                  零依赖本地静态服务器
+├─ .github/workflows/          GitHub Actions 自动部署到 GitHub Pages
 ├─ tests/
 │  ├─ core.test.mjs            核心逻辑单元测试
 │  ├─ e2e.html                 浏览器端到端测试
